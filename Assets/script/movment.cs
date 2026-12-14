@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector2 movement;
+    public Camera cam;
 
     void Start()
     {
@@ -48,6 +49,10 @@ public class PlayerMovement : MonoBehaviour
 
         if (rb.linearVelocity.magnitude > maxSpeed)
             rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
+    }
+    private void LateUpdate()
+    {
+        cam.transform.position = new Vector3(transform.position.x+6f, transform.position.y, cam.transform.position.z);
     }
 
     void OnTriggerStay2D(Collider2D other)
