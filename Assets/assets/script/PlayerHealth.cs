@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
@@ -52,18 +51,6 @@ public class PlayerHealth : MonoBehaviour
 
         if (spriteRenderer != null)
             spriteRenderer.color = Color.white;
-    }
-
-    void Update()
-    {
-        if (!IsDead || Keyboard.current == null)
-            return;
-
-        if (Keyboard.current.rKey.wasPressedThisFrame)
-        {
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
     }
 
     public void TakeDamage(int amount)
@@ -187,5 +174,13 @@ public class PlayerHealth : MonoBehaviour
 
         if (animator != null)
             animator.SetTrigger("Death");
+
+        StartCoroutine(LoadGameOver());
+    }
+
+    IEnumerator LoadGameOver()
+    {
+        yield return new WaitForSecondsRealtime(1.2f);
+        SceneManager.LoadScene("Assets/Scenes/GameOver.unity");
     }
 }

@@ -7,6 +7,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -510,7 +511,33 @@ public class Day4PlayProbeRunner : MonoBehaviour
         Check(!movement.enabled, "Movement is disabled on death");
         Check(movement.weaponPivot == null || !movement.weaponPivot.gameObject.activeInHierarchy, "Weapon is hidden on death");
         Check(logs.Any(l => l.Contains("Game Over")), "Game Over is logged to console");
-        Check(health.IsDead && health.CurrentHealth == 0, "Death state stays active for the restart prompt");
+        Check(health.IsDead && health.CurrentHealth == 0, "Death state stays active before the Game Over scene");
+
+        float sceneWait = 0f;
+        while (SceneManager.GetActiveScene().name != "GameOver" && sceneWait < 5f)
+        {
+            sceneWait += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        Check(SceneManager.GetActiveScene().name == "GameOver", "Game Over scene loads after the player dies");
+        GameOverScreen screen = FindFirstObjectByType<GameOverScreen>();
+        Check(screen != null, "Game Over scene contains the restart screen");
+
+        yield return new WaitForSecondsRealtime(0.3f);
+        yield return Hold(Key.R);
+        yield return Release(Key.R);
+
+        float restartWait = 0f;
+        while (SceneManager.GetActiveScene().name == "GameOver" && restartWait < 5f)
+        {
+            restartWait += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        yield return new WaitForSecondsRealtime(0.5f);
+        Check(SceneManager.GetActiveScene().name == "SampleScene", "R on the Game Over scene restarts the gameplay scene");
+        Check(GameObject.FindGameObjectWithTag("Player") != null, "Player is back after restart");
         Check(!Application.isPlaying == false, "Play mode still active for probe cleanup");
     }
 
