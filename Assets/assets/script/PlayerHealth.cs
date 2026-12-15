@@ -1,68 +1,156 @@
 using System.Collections;
 using UnityEngine;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
-[RequireComponent(typeof(Rigidbody2D))]
-[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public class PlayerHealth : MonoBehaviour
 {
-    [Header("Health")]
-    public int maxHealth = 1;
+    public int maxHealth = 5;
+    public float invincibilityTime = 1f;
 
-    [Header("Death")]
-    public string deathStateName = "Death";
-    [Min(0f)] public float deathExitDelay = 0.25f;
+    public float knockbackForce = 9f;
+    public float knockbackLockTime = 0.22f;
 
-    [Header("References")]
     public Animator animator;
     public PlayerMovement movement;
     public Rigidbody2D body;
+    public SpriteRenderer spriteRenderer;
 
-    static readonly int DeathHash = Animator.StringToHash("Death");
+    public int CurrentHealth;
+    public bool IsDead;
+    public float LastDamageTime = -10f;
+    public int DamageTakenCount;
+    public Vector3 LastDamageSource;
 
-    public static bool suppressAutoExit;
-    public static bool AutoExitRequested { get; private set; }
-    public static int AutoExitRequestCount { get; private set; }
+    float invincibleUntil;
+    Coroutine flashRoutine;
 
-    public int CurrentHealth { get; private set; }
-    public bool IsDead { get; private set; }
-    public bool DeathAnimationFinished { get; private set; }
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics()
+    public bool IsInvincible
     {
-        suppressAutoExit = false;
-        AutoExitRequested = false;
-        AutoExitRequestCount = 0;
+        get { return Time.time < invincibleUntil; }
     }
 
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+
         if (animator == null)
             animator = GetComponent<Animator>();
+
         if (movement == null)
             movement = GetComponent<PlayerMovement>();
+
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Start()
     {
-        CurrentHealth = Mathf.Max(1, maxHealth);
+        CurrentHealth = maxHealth;
         IsDead = false;
-        DeathAnimationFinished = false;
+        invincibleUntil = 0f;
+
+        if (spriteRenderer != null)
+            spriteRenderer.color = Color.white;
+    }
+
+    void Update()
+    {
+        if (!IsDead || Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 
     public void TakeDamage(int amount)
     {
+        TakeDamage(amount, transform.position, false);
+    }
+
+    public void TakeDamage(int amount, Vector2 sourcePosition)
+    {
+        TakeDamage(amount, sourcePosition, true);
+    }
+
+    public void TakeDamage(int amount, Vector2 sourcePosition, bool applyKnockback)
+    {
+        if (IsDead || amount <= 0 || IsInvincible)
+            return;
+
+        invincibleUntil = Time.time + invincibilityTime;
+        LastDamageTime = Time.time;
+        LastDamageSource = sourcePosition;
+        DamageTakenCount = DamageTakenCount + 1;
+        CurrentHealth = CurrentHealth - amount;
+
+        if (CurrentHealth < 0)
+            CurrentHealth = 0;
+
+        Debug.Log("Player health: " + CurrentHealth + "/" + maxHealth);
+
+        if (CurrentHealth <= 0)
+        {
+            Die();
+            return;
+        }
+
+        if (animator != null)
+            animator.SetTrigger("Hurt");
+
+        if (flashRoutine != null)
+            StopCoroutine(flashRoutine);
+
+        flashRoutine = StartCoroutine(HurtFlash());
+
+        if (applyKnockback && movement != null)
+        {
+            Vector2 direction = (Vector2)transform.position - sourcePosition;
+
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = Vector2.down;
+
+            movement.ApplyKnockback(direction.normalized * knockbackForce, knockbackLockTime);
+        }
+    }
+
+    public void Heal(int amount)
+    {
         if (IsDead || amount <= 0)
             return;
 
-        CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
+        CurrentHealth = CurrentHealth + amount;
 
-        if (CurrentHealth <= 0)
-            Die();
+        if (CurrentHealth > maxHealth)
+            CurrentHealth = maxHealth;
+
+        Debug.Log("Player healed. Health: " + CurrentHealth + "/" + maxHealth);
+    }
+
+    IEnumerator HurtFlash()
+    {
+        if (spriteRenderer == null)
+        {
+            flashRoutine = null;
+            yield break;
+        }
+
+        spriteRenderer.color = new Color(1f, 0.4f, 0.4f, 1f);
+        yield return new WaitForSeconds(0.12f);
+
+        while (Time.time < invincibleUntil && !IsDead)
+        {
+            spriteRenderer.color = new Color(1f, 1f, 1f, 0.45f);
+            yield return new WaitForSeconds(0.07f);
+            spriteRenderer.color = Color.white;
+            yield return new WaitForSeconds(0.07f);
+        }
+
+        spriteRenderer.color = Color.white;
+        flashRoutine = null;
     }
 
     void Die()
@@ -72,6 +160,16 @@ public class PlayerHealth : MonoBehaviour
 
         IsDead = true;
         CurrentHealth = 0;
+        Debug.Log("Game Over");
+
+        if (flashRoutine != null)
+        {
+            StopCoroutine(flashRoutine);
+            flashRoutine = null;
+        }
+
+        if (spriteRenderer != null)
+            spriteRenderer.color = Color.white;
 
         if (movement != null)
         {
@@ -88,61 +186,6 @@ public class PlayerHealth : MonoBehaviour
         }
 
         if (animator != null)
-            animator.SetTrigger(DeathHash);
-
-        StartCoroutine(WaitForDeathAnimationAndExit());
-    }
-
-    IEnumerator WaitForDeathAnimationAndExit()
-    {
-        yield return null;
-
-        float startTimeout = 2f;
-        while (animator != null &&
-               !animator.GetCurrentAnimatorStateInfo(0).IsName(deathStateName) &&
-               startTimeout > 0f)
-        {
-            startTimeout -= Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        float playTimeout = 5f;
-        while (animator != null && playTimeout > 0f)
-        {
-            AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
-            if (info.IsName(deathStateName) && info.normalizedTime >= 1f)
-                break;
-
-            playTimeout -= Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        DeathAnimationFinished = true;
-
-        if (deathExitDelay > 0f)
-            yield return new WaitForSecondsRealtime(deathExitDelay);
-
-        RequestExit();
-    }
-
-    public static void RequestExit()
-    {
-        AutoExitRequested = true;
-        AutoExitRequestCount++;
-
-        if (suppressAutoExit)
-            return;
-
-#if UNITY_EDITOR
-        EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
-    }
-
-    public static void ResetExitStateForTests()
-    {
-        AutoExitRequested = false;
-        AutoExitRequestCount = 0;
+            animator.SetTrigger("Death");
     }
 }

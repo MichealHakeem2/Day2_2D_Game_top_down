@@ -12,12 +12,24 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (other == null || other.isTrigger)
+            return;
+
         if (other.CompareTag("Player"))
+            return;
+
+        if (other.GetComponentInParent<PlayerHealth>() != null)
             return;
 
         Enemy enemy = other.GetComponentInParent<Enemy>();
         if (enemy != null)
-            enemy.TakeDamage(damage);
+        {
+            Rigidbody2D body = GetComponent<Rigidbody2D>();
+            Vector2 direction = body != null && body.linearVelocity.sqrMagnitude > 0.01f
+                ? body.linearVelocity.normalized
+                : (Vector2)transform.right;
+            enemy.TakeDamage(damage, direction);
+        }
 
         Destroy(gameObject);
     }

@@ -1,0 +1,77 @@
+PASS - Player starts with 5/5 health
+PASS - ScoreManager exists
+PASS - Camera is orthographic top-down (size 6.3)
+PASS - Floor expanded to new right/top areas with a water channel cut out
+PASS - Walls expanded around arena with doorways into the new areas
+PASS - Area Effector 2D fan present (1)
+PASS - Point Effector 2D magnets present (2)
+PASS - Hinge Joint 2D bridge present (1)
+PASS - Sprite Mask is active with masked renderers (1)
+PASS - Bumpers and bouncy wall use bouncy Physics Material 2D
+PASS - Four enemies with 3 health present (4)
+PASS - Water zones present (2)
+PASS - Collectibles + health pickups present (9)
+PASS - Spike hazards present (2)
+PASS - Animator has Dash and Hurt triggers
+PASS - Top-down player has no gravity
+PASS - D moves the player right (dx=1.15)
+PASS - Player faces right while moving right
+PASS - Movement speed is clamped to maxSpeed
+PASS - Diagonal W+D moves on both axes
+PASS - Diagonal speed is normalized (magnitude 5.40 <= 6)
+PASS - Shift triggers a dash (DashCount 1)
+PASS - Dash speed is much faster than walking (15.00)
+PASS - Dash produces fast displacement (dx=3.19)
+PASS - Dash animation state plays during dash
+PASS - Speed returns to normal after dash
+PASS - Player image rotates toward the mouse on the right (angle 0.0)
+PASS - Weapon rotates together with the player image (angle 0.0)
+PASS - Player image rotates toward the mouse on the left (angle 180.0)
+PASS - Weapon follows the player image on the left (angle 180.0)
+PASS - Player image rotates toward the mouse above (angle 90.0)
+PASS - Mouse click shoots bullets (5)
+PASS - Shoot animation state plays when firing
+PASS - Bullets damage the enemy (health 3 -> 0)
+PASS - Enemy is knocked back away from the bullet (pushed right)
+PASS - Enemy shows a visible hit flash
+PASS - Enemy is destroyed at 0 health
+PASS - Player bullets never hurt the player
+PASS - Defeated enemy object is destroyed after delay
+PASS - Enemy health is logged to console
+PASS - Enemy patrols while player is out of chase range (moved 1.19)
+PASS - Bullets despawn after lifetime/collision (left 0)
+PASS - Collecting a crystal adds score and logs it (0 -> 10)
+PASS - Collected crystal disappears
+PASS - Score is logged to console
+PASS - Spikes damage the player and log health (health 4/5)
+PASS - Player gets temporary invincibility after damage
+PASS - Damage source is recorded at the hazard position
+PASS - Player is knocked away from the spike source (vx=8.45)
+PASS - Player movement input is suppressed during knockback
+PASS - Invincibility blocks further damage
+PASS - Player health is logged to console
+PASS - Invincibility expires after the temporary window
+PASS - Health pickup restores health and disappears (5/5)
+PASS - Moving enemy contact damages the player
+PASS - Player is knocked left, away from the enemy on the right (vx=-8.68)
+PASS - Water zone detects the player
+PASS - Water slows the player (max speed 2.70)
+PASS - Water carries the player downstream
+PASS - Water hazard damages the player (health 3/5)
+PASS - Leaving water clears the slow/carry state
+PASS - Fan (Area Effector 2D) pushes the player upward (vy=4.39)
+PASS - Fan push is real physics on the Rigidbody2D
+PASS - Fan also pushes bullets
+PASS - Pull magnet (Point Effector 2D) pulls the player toward it
+PASS - Push magnet (Point Effector 2D) pushes the player away
+PASS - Bouncy bumper reflects the player using the bouncy Physics Material 2D (vx=-5.12)
+PASS - Hinge bridge plank swings around its hinge (rotated 1.01 deg)
+PASS - Hinge bridge stays anchored at the shore pivot point
+PASS - Health reaches 0 and the player dies
+PASS - Movement is disabled on death
+PASS - Weapon is hidden on death
+PASS - Game Over is logged to console
+PASS - Death state stays active for the restart prompt
+PASS - Play mode still active for probe cleanup
+Unity errors during test: 0; warnings: 0
+=== RESULT: ALL RUNTIME CHECKS PASSED ===

@@ -75,9 +75,6 @@ public class T2PlayProbeRunner : MonoBehaviour
     {
         report.AppendLine("=== T2 TOP-DOWN PLAY-MODE TEST ===");
 
-        PlayerHealth.suppressAutoExit = true;
-        PlayerHealth.ResetExitStateForTests();
-
         InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
         InputSystem.settings.editorInputBehaviorInPlayMode =
@@ -277,12 +274,9 @@ public class T2PlayProbeRunner : MonoBehaviour
             Check(animator.GetCurrentAnimatorStateInfo(0).IsName("Death"),
                 "Player plays the Death (4th) animation");
 
-            float exitDeadline = Time.realtimeSinceStartup + 2f;
-            while (!PlayerHealth.AutoExitRequested && Time.realtimeSinceStartup < exitDeadline)
-                yield return null;
-
-            Check(playerHealth.DeathAnimationFinished, "Death animation finished");
-            Check(PlayerHealth.AutoExitRequested, "Game exit requested after the death animation");
+            yield return new WaitForSecondsRealtime(0.3f);
+            Check(playerHealth.IsDead && playerHealth.CurrentHealth == 0,
+                "Death state stays active for restart");
         }
 
         ReleaseAll();

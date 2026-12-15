@@ -193,11 +193,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0f3fe71b21866b43bde31f365192523, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  maxHealth: 10
+  maxHealth: 3
   moveSpeed: 2
   chaseRange: 5.5
   stopDistance: 0.05
+  patrolDistance: 2
+  patrolHorizontal: 1
   contactDamage: 1
+  knockbackForce: 8
+  knockbackTime: 0.2
+  hurtFlashTime: 0.15
   destroyDelay: 1.2
   animator: {fileID: 2659163587257036292}
   spriteRenderer: {fileID: 3824547398314129799}
