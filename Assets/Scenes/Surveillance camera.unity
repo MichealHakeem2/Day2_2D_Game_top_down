@@ -273,7 +273,7 @@ SpriteRenderer:
   m_Size: {x: 0.35, y: 0.43}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!4 &566839234
@@ -1021,7 +1021,7 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.295
+    x: 0.29
     y: 0.38
     width: 0.17
     height: 0.2

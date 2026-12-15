@@ -5,10 +5,10 @@ PASS - Player components present
 PASS - Main Camera found
 PASS - Animator controller active
 PASS - Starts in Idle state
-PASS - Animator Speed > 0.1 while moving (3.80)
+PASS - Animator Speed > 0.1 while moving (3.65)
 PASS - Animator switches to Walk while moving
-PASS - W+D moves up-right (dx 2.96, dy 2.96)
-PASS - Diagonal average speed 4.18 u/s (maxSpeed 6)
+PASS - W+D moves up-right (dx 2.91, dy 2.91)
+PASS - Diagonal average speed 4.09 u/s (maxSpeed 6)
 PASS - Current speed 6.06 u/s within maxSpeed
 PASS - Player body rotation stays 0 while moving
 PASS - Camera follows player (distance 1.07)

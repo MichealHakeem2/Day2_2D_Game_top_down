@@ -3909,11 +3909,7 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 10
   m_MaskInteraction: 0
-<<<<<<< Updated upstream
-  m_Sprite: {fileID: 21300000, guid: 2190e4f929d64b040889933d01314fd6, type: 3}
-=======
   m_Sprite: {fileID: 21300000, guid: 8a0a3cc2c8ca6b1448922d4ceb9b9d11, type: 3}
->>>>>>> Stashed changes
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
