@@ -14,14 +14,14 @@ PASS - Collectibles + health pickups present (9)
 PASS - Spike hazards present (2)
 PASS - Animator has Dash and Hurt triggers
 PASS - Top-down player has no gravity
-PASS - D moves the player right (dx=1.35)
+PASS - D moves the player right (dx=1.16)
 PASS - Player faces right while moving right
 PASS - Movement speed is clamped to maxSpeed
 PASS - Diagonal W+D moves on both axes
-PASS - Diagonal speed is normalized (magnitude 5.45 <= 6)
+PASS - Diagonal speed is normalized (magnitude 5.52 <= 6)
 PASS - Shift triggers a dash (DashCount 1)
 PASS - Dash speed is much faster than walking (15.00)
-PASS - Dash produces fast displacement (dx=3.31)
+PASS - Dash produces fast displacement (dx=3.19)
 PASS - Dash animation state plays during dash
 PASS - Speed returns to normal after dash
 PASS - Player image rotates toward the mouse on the right (angle 0.0)
@@ -38,7 +38,7 @@ PASS - Enemy is destroyed at 0 health
 PASS - Player bullets never hurt the player
 PASS - Defeated enemy object is destroyed after delay
 PASS - Enemy health is logged to console
-PASS - Enemy patrols while player is out of chase range (moved 1.08)
+PASS - Enemy patrols while player is out of chase range (moved 1.19)
 PASS - Bullets despawn after lifetime/collision (left 0)
 PASS - Collecting a crystal adds score and logs it (0 -> 10)
 PASS - Collected crystal disappears
@@ -65,7 +65,7 @@ PASS - Fan also pushes bullets
 PASS - Pull magnet (Point Effector 2D) pulls the player toward it
 PASS - Push magnet (Point Effector 2D) pushes the player away
 PASS - Bouncy bumper reflects the player using the bouncy Physics Material 2D (vx=-5.12)
-PASS - Hinge bridge plank swings around its hinge (rotated 1.05 deg)
+PASS - Hinge bridge plank swings around its hinge (rotated 0.98 deg)
 PASS - Hinge bridge stays anchored at the shore pivot point
 PASS - Health reaches 0 and the player dies
 PASS - Movement is disabled on death

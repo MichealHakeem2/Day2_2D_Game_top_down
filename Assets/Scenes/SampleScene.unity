@@ -1557,7 +1557,7 @@ Transform:
   m_GameObject: {fileID: 432489471}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 39.4, y: 15.8, z: 0}
+  m_LocalPosition: {x: 40.45, y: 16.35, z: 0}
   m_LocalScale: {x: 3.4, y: 3.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1740,13 +1740,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 475240940}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 12.09, y: -1.65, z: 0}
   m_LocalScale: {x: 4, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1674353593}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!212 &475240942
 SpriteRenderer:
   serializedVersion: 3
@@ -1833,7 +1833,7 @@ Transform:
   m_GameObject: {fileID: 491511722}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 39.4, y: 15.8, z: 0}
+  m_LocalPosition: {x: 41.22, y: 17.28, z: 0}
   m_LocalScale: {x: 2.4, y: 2.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1895,7 +1895,7 @@ SpriteMask:
   m_BackSortingLayer: 0
   m_FrontSortingOrder: 0
   m_BackSortingOrder: 0
-  m_IsCustomRangeActive: 0
+  m_IsCustomRangeActive: 1
   m_SpriteSortPoint: 0
   m_MaskSource: 0
 --- !u!1 &500000001
@@ -11769,6 +11769,10 @@ MonoBehaviour:
   bulletSpeed: 15
   fireRate: 0.2
   animator: {fileID: 500010007}
+  FacingDirection: {x: 0, y: -1}
+  InWater: 0
+  DashCount: 0
+  ShootCount: 0
 --- !u!95 &500010007
 Animator:
   serializedVersion: 7
@@ -11807,12 +11811,15 @@ MonoBehaviour:
   invincibilityTime: 1
   knockbackForce: 9
   knockbackLockTime: 0.22
-  deathStateName: Death
-  deathExitDelay: 0.25
   animator: {fileID: 500010007}
   movement: {fileID: 500010006}
   body: {fileID: 500010004}
   spriteRenderer: {fileID: 500010003}
+  CurrentHealth: 0
+  IsDead: 0
+  LastDamageTime: -10
+  DamageTakenCount: 0
+  LastDamageSource: {x: 0, y: 0, z: 0}
 --- !u!1 &500020001
 GameObject:
   m_ObjectHideFlags: 0
@@ -12688,7 +12695,7 @@ Transform:
   m_GameObject: {fileID: 658378758}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 37.75, y: 8.5, z: 0}
+  m_LocalPosition: {x: 37.53, y: 8.5, z: 0}
   m_LocalScale: {x: 0.7, y: 1.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13463,7 +13470,7 @@ Transform:
   m_GameObject: {fileID: 1459639314}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 41.2, y: 17.2, z: 0}
+  m_LocalPosition: {x: 38.36, y: 13.3, z: 0}
   m_LocalScale: {x: 1.6, y: 1.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13593,7 +13600,7 @@ Transform:
   m_GameObject: {fileID: 1486673263}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 21.5, y: 16.5, z: 0}
+  m_LocalPosition: {x: 22.29, y: 16, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14135,7 +14142,7 @@ Transform:
   m_GameObject: {fileID: 1593159036}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 39.4, y: 15.8, z: 0}
+  m_LocalPosition: {x: 41.22, y: 17.28, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14677,7 +14684,7 @@ Transform:
   m_GameObject: {fileID: 1675612692}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.31, z: 0}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15985,11 +15992,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5498651304053758831, guid: 389603bb8e7b6d84e918bead33aca776, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 16
+      value: 7.09
       objectReference: {fileID: 0}
     - target: {fileID: 5498651304053758831, guid: 389603bb8e7b6d84e918bead33aca776, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: 17.11
       objectReference: {fileID: 0}
     - target: {fileID: 5498651304053758831, guid: 389603bb8e7b6d84e918bead33aca776, type: 3}
       propertyPath: m_LocalPosition.z
