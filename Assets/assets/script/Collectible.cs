@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Collectible : MonoBehaviour
@@ -5,6 +6,7 @@ public class Collectible : MonoBehaviour
     public int points = 10;
     public int healAmount = 0;
     public string itemName = "Crystal";
+    public event Action<Collectible> Collected;
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -23,6 +25,7 @@ public class Collectible : MonoBehaviour
         }
 
         Debug.Log("Collected " + itemName);
+        Collected?.Invoke(this);
         Destroy(gameObject);
     }
 }

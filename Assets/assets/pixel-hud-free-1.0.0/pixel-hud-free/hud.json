@@ -1,0 +1,72 @@
+{
+ "name": "Pixel HUD Bars & Hearts Free",
+ "units": "All sizes and offsets are in 1x pixels. Multiply by 2 or 4 for the 2x/ and 4x/ folders.",
+ "bars": {
+  "plain": {
+   "size": [
+    64,
+    10
+   ],
+   "under": "bars/bar_plain_under.png",
+   "over": "bars/bar_plain_over.png",
+   "fill_offset": [
+    2,
+    2
+   ],
+   "fill_size": [
+    60,
+    6
+   ],
+   "fills": {
+    "health": "fills/fill_plain_health.png",
+    "mana": "fills/fill_plain_mana.png"
+   },
+   "slice": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "fill_slice": [
+    0,
+    2,
+    0,
+    2
+   ],
+   "stretch": "xy",
+   "segments": null
+  }
+ },
+ "sprites": {
+  "icons/heart_full": {
+   "file": "icons/heart_full.png",
+   "w": 16,
+   "h": 16
+  },
+  "icons/heart_half": {
+   "file": "icons/heart_half.png",
+   "w": 16,
+   "h": 16
+  },
+  "icons/heart_empty": {
+   "file": "icons/heart_empty.png",
+   "w": 16,
+   "h": 16
+  },
+  "icons/coin_gold": {
+   "file": "icons/coin_gold.png",
+   "w": 16,
+   "h": 16
+  }
+ },
+ "animations": {
+  "heart_pop": {
+   "file": "anim/heart_pop_strip8.png",
+   "w": 24,
+   "h": 24,
+   "frames": 8,
+   "fps": 15,
+   "loop": false
+  }
+ }
+}

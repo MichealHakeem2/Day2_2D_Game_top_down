@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,6 +21,7 @@ public class PlayerHealth : MonoBehaviour
     public float LastDamageTime = -10f;
     public int DamageTakenCount;
     public Vector3 LastDamageSource;
+    public event Action<int, int> HealthChanged;
 
     float invincibleUntil;
     Coroutine flashRoutine;
@@ -31,6 +33,7 @@ public class PlayerHealth : MonoBehaviour
 
     void Awake()
     {
+        CurrentHealth = maxHealth;
         body = GetComponent<Rigidbody2D>();
 
         if (animator == null)
@@ -51,6 +54,8 @@ public class PlayerHealth : MonoBehaviour
 
         if (spriteRenderer != null)
             spriteRenderer.color = Color.white;
+
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 
     public void TakeDamage(int amount)
@@ -78,6 +83,7 @@ public class PlayerHealth : MonoBehaviour
             CurrentHealth = 0;
 
         Debug.Log("Player health: " + CurrentHealth + "/" + maxHealth);
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
 
         if (CurrentHealth <= 0)
         {
@@ -115,6 +121,7 @@ public class PlayerHealth : MonoBehaviour
             CurrentHealth = maxHealth;
 
         Debug.Log("Player healed. Health: " + CurrentHealth + "/" + maxHealth);
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 
     IEnumerator HurtFlash()
